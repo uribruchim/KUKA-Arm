@@ -98,11 +98,15 @@
   <footer class="footer"><div class="footer-left"><span class="brand-mark">K</span><span>URI BRUCHIM <small>B.Sc. MECHANICAL ENGINEERING · 2026</small></span></div><div>Supervisor <b>Prof. Amir Shapiro</b></div><div>Ben-Gurion University of the Negev</div></footer>
   <script>
     document.querySelectorAll("video").forEach((video) => {
-      video.defaultMuted = true;
-      video.muted = true;
-      video.defaultPlaybackRate = 2;
-      video.playbackRate = 2;
-      video.addEventListener("loadedmetadata", () => { video.playbackRate = 2; }, { once: true });
+      const setPlaybackDefaults = () => {
+        video.defaultMuted = true;
+        video.muted = true;
+        video.defaultPlaybackRate = 2;
+        video.playbackRate = 2;
+      };
+      setPlaybackDefaults();
+      video.addEventListener("loadedmetadata", setPlaybackDefaults, { once: true });
+      video.addEventListener("play", setPlaybackDefaults, { once: true });
     });
   </script>
 </body>
