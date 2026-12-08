@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="A vision-language-guided robotic bin-picking project at Ben-Gurion University, integrating RGB-D perception, 3D grasp estimation, motion planning and a KUKA robot.">
+  <title>VLM-Guided Robotic Bin Picking — Uri Bruchim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Project home"><span class="brand-mark">K</span><span>MECHANICAL ENGINEERING<br><b>FINAL PROJECT · 2026</b></span></a>
+    <nav aria-label="Main navigation"><a href="#system">System</a><a href="#results">Results</a><a href="#demos">Demonstrations</a></nav>
+    <a class="repo-link" href="https://github.com/uribruchim/KUKA-Arm" target="_blank" rel="noreferrer">Project repository <span>↗</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero page-wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> BEN-GURION UNIVERSITY OF THE NEGEV</div>
+        <h1>Finding the<br>right object in<br><em>the clutter.</em></h1>
+        <p class="official-title">VLM-Guided Robotic Bin Picking for Target Object Retrieval from Cluttered Environments</p>
+        <p class="lead">A vision-language-guided robotic system that searches a cluttered bin, estimates a 3D grasp approach, and plans a safe path for a KUKA arm.</p>
+        <div class="author-line"><span class="author-dot">UB</span><span><b>Uri Bruchim</b><small>B.Sc. Mechanical Engineering · Supervisor: Prof. Amir Shapiro</small></span></div>
+        <div class="hero-actions"><a class="button button-dark" href="#demos">Watch the demonstrations <span>↓</span></a><a class="text-link" href="#system">Explore the system <span>→</span></a></div>
+      </div>
+      <div class="hero-visual">
+        <div class="image-frame"><img src="bin-scene.png" alt="RGB-D camera view of a cluttered bin with colorful objects beneath the KUKA robot" fetchpriority="high"><div class="frame-label"><span class="live-dot"></span> REALSENSE D415 · LIVE SCENE</div><div class="frame-index">01 / 03</div></div>
+        <div class="image-note"><span class="note-line"></span><span>One scene. Many objects.<br><b>One language-described target.</b></span></div>
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      </div>
+      <div class="hero-side-note">PERCEPTION → GEOMETRY → MOTION</div>
+    </section>
+
+    <section class="quick-facts" aria-label="Project highlights"><div class="fact"><span class="fact-num">06</span><span>DOF KUKA<br>KR6 R900-2</span></div><div class="fact"><span class="fact-num">RGB-D</span><span>REALSCENE<br>PERCEPTION</span></div><div class="fact"><span class="fact-num">3D</span><span>CONTACT<br>ESTIMATION</span></div><div class="fact"><span class="fact-num">SAFE</span><span>PREVIEWED<br>TRAJECTORIES</span></div></section>
+
+    
+
+    <section class="section page-wrap" id="system">
+      <div class="section-kicker"><span>01</span> THE SYSTEM</div>
+      <div class="section-heading"><h2>From a sentence<br>to a robot motion.</h2><p>The user describes an object. The system grounds that description in the camera scene, turns depth into a surface approach, and prepares a collision-aware trajectory for operator review.</p></div>
+      <div class="pipeline" aria-label="Project pipeline">
+        <article class="step"><div class="step-head"><span>01</span><span class="step-icon icon-camera">◎</span></div><h3>See</h3><p>A fixed Intel RealSense D415 captures aligned color and depth frames above the bin.</p><small>RGB-D CAPTURE</small></article>
+        <div class="step-arrow">→</div>
+        <article class="step"><div class="step-head"><span>02</span><span class="step-icon icon-vlm">✳</span></div><h3>Understand</h3><p>Open-vocabulary detection and segmentation propose objects; a vision-language model selects the requested target.</p><small>DETECT · SEGMENT · SELECT</small></article>
+        <div class="step-arrow">→</div>
+        <article class="step"><div class="step-head"><span>03</span><span class="step-icon icon-depth">⌖</span></div><h3>Estimate</h3><p>Multi-frame depth is calibrated into the robot base frame to estimate a local surface and approach direction.</p><small>DEPTH · CALIBRATION · 3D</small></article>
+        <div class="step-arrow">→</div>
+        <article class="step"><div class="step-head"><span>04</span><span class="step-icon icon-plan">⌁</span></div><h3>Plan & review</h3><p>MoveIt plans around the scene. The trajectory is previewed in RViz and requires operator approval.</p><small>COLLISION-AWARE · APPROVED</small></article>
+        <div class="step-arrow">→</div>
+        <article class="step"><div class="step-head"><span>05</span><span class="step-icon icon-robot">↗</span></div><h3>Execute</h3><p>The KUKA follows the approved motion with a vacuum tool, then returns to its home pose.</p><small>PHYSICAL ROBOT</small></article>
+      </div>
+      <div class="stack-line"><span>ROBOT</span> KUKA KR6 R900-2 · KR C4 <i></i><span>VISION</span> Grounding DINO · YOLO-World · SAM 2.1 · Qwen3-VL <i></i><span>PLANNING</span> MoveIt · RViz</div>
+    </section>
+
+    
+
+    <section class="demo-section" id="demos">
+      <div class="page-wrap">
+        <div class="section-kicker"><span>02</span> IN THE LAB</div>
+        <div class="section-heading demo-heading"><h2>From planned path<br>to physical motion.</h2><p>Selected recordings from the completed KUKA system operating in the lab.</p></div>
+        <div class="demo-grid">
+          <figure class="demo-card"><div class="video-wrap"><video controls muted preload="none" poster="bin-scene.png" playsinline aria-label="Physical robot demonstration, clip one"><source src="physical-demo-01.mp4" type="video/mp4">Your browser does not support embedded video. <a href="physical-demo-01.mp4">Download the clip</a>.</video><span class="video-badge">LAB RECORDING · 01</span></div><figcaption><b>Physical robot demonstration</b><span>KUKA arm · vacuum end-effector · cluttered bin</span></figcaption></figure>
+          <figure class="demo-card"><div class="video-wrap"><video controls muted preload="none" poster="bin-scene.png" playsinline aria-label="Physical robot demonstration, clip two"><source src="physical-demo-02.mp4" type="video/mp4">Your browser does not support embedded video. <a href="physical-demo-02.mp4">Download the clip</a>.</video><span class="video-badge">LAB RECORDING · 02</span></div><figcaption><b>System demonstration</b><span>Target-directed motion in the project setup</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="evidence-section" id="results">
+      <div class="page-wrap">
+        <div class="section-kicker section-kicker-light"><span>03</span> EVIDENCE & RESULTS</div>
+        <div class="section-heading evidence-heading"><h2>Tested in clutter.<br>Demonstrated on hardware.</h2><p>Perception and planning were benchmarked across varied target descriptions and clutter arrangements. Physical execution was demonstrated separately on the lab system.</p></div>
+        <div class="results-grid">
+          <article class="result-card result-feature"><div class="result-meta"><span>UI BENCHMARK</span><span>20 RECORDED RUNS</span></div><div class="big-stat">90%</div><h3>validated motion plans</h3><p>Across 20 recorded UI benchmark runs, the system produced a trajectory that passed planning validation in 90% of cases. Natural-language descriptions guided object selection in varied clutter.</p><div class="bar-chart" aria-label="90 percent of recorded UI benchmark runs produced a validated motion plan"><span class="bar-fill"></span><span class="bar-rest"></span></div><div class="result-foot">Planning results from the UI benchmark; physical motion is shown in the lab demonstrations.</div></article>
+          <article class="result-card result-physical"><div class="result-meta"><span>PHYSICAL ROBOT</span><span>LAB DEMONSTRATION</span></div><div class="physical-orbit"><div class="orbit-number">↗</div><span>OPERATOR-APPROVED<br>ROBOT MOTION</span><i class="ring ring-a"></i><i class="ring ring-b"></i></div><h3>Demonstrated on KUKA hardware</h3><p>Approved trajectories were executed by the physical robot in the lab. Recorded runs show the arm completing its motion and returning to HOME.</p></article>
+        </div>
+      </div>
+    </section>
+
+<section class="section page-wrap visual-section">
+      <div class="section-kicker"><span>04</span> WHAT THE SYSTEM SEES</div>
+      <div class="section-heading"><h2>Language meets<br>geometry.</h2><p>Segmentation gives the target an image-space boundary. Depth and calibration then provide a candidate surface point and tool approach for planning.</p></div>
+      <div class="visual-grid">
+        <figure class="visual-card visual-card-large"><div class="visual-image"><img src="object-masks.png" alt="Contact sheet of segmented candidate objects from a cluttered bin"><span class="visual-tag">CANDIDATE SEGMENTATION</span></div><figcaption><b>Separate objects before choosing.</b><span>Candidate masks isolate objects for semantic selection.</span></figcaption></figure>
+        <figure class="visual-card"><div class="visual-image"><img src="surface-estimate.png" alt="Depth-derived surface and candidate contact estimate over the camera view"><span class="visual-tag">SURFACE & CONTACT</span></div><figcaption><b>Estimate a reachable approach.</b><span>A local surface estimate informs the tool's contact direction.</span></figcaption></figure>
+      </div>
+    </section>
+
+    
+
+    <section class="closing page-wrap"><div class="closing-mark">K<span>✳</span></div><div><div class="section-kicker"><span>05</span> PROJECT</div><h2>Robotics that can<br>search by meaning.</h2><p>A completed B.Sc. Mechanical Engineering final project at Ben-Gurion University of the Negev.</p></div><a class="button button-dark" href="https://github.com/uribruchim/KUKA-Arm" target="_blank" rel="noreferrer">View project repository <span>↗</span></a></section>
+  </main>
+
+  <footer class="footer"><div class="footer-left"><span class="brand-mark">K</span><span>URI BRUCHIM <small>B.Sc. MECHANICAL ENGINEERING · 2026</small></span></div><div>Supervisor <b>Prof. Amir Shapiro</b></div><div>Ben-Gurion University of the Negev</div></footer>
+  <script>
+    document.querySelectorAll("video").forEach((video) => {
+      video.defaultMuted = true;
+      video.muted = true;
+      video.defaultPlaybackRate = 2;
+      video.playbackRate = 2;
+      video.addEventListener("loadedmetadata", () => { video.playbackRate = 2; }, { once: true });
+    });
+  </script>
+</body>
+</html>
+
+
+
+
