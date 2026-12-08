@@ -42,7 +42,7 @@
 
     <section class="section page-wrap" id="system">
       <div class="section-kicker"><span>01</span> THE SYSTEM</div>
-      <div class="section-heading"><h2>From a sentence<br>to a robot motion.</h2><p>The user describes an object. The system grounds that description in the camera scene, turns depth into a surface approach, and prepares a collision-aware trajectory for operator review.</p></div>
+      <div class="section-heading"><h2>From a sentence<br>to a robot motion.</h2><p>The user describes an object. The system grounds that description in the camera scene, turns depth into a surface approach, and prepares a collision-aware trajectory for execution.</p></div>
       <div class="pipeline" aria-label="Project pipeline">
         <article class="step"><div class="step-head"><span>01</span><span class="step-icon icon-camera">◎</span></div><h3>See</h3><p>A fixed Intel RealSense D415 captures aligned color and depth frames above the bin.</p><small>RGB-D CAPTURE</small></article>
         <div class="step-arrow">→</div>
@@ -50,9 +50,9 @@
         <div class="step-arrow">→</div>
         <article class="step"><div class="step-head"><span>03</span><span class="step-icon icon-depth">⌖</span></div><h3>Estimate</h3><p>Multi-frame depth is calibrated into the robot base frame to estimate a local surface and approach direction.</p><small>DEPTH · CALIBRATION · 3D</small></article>
         <div class="step-arrow">→</div>
-        <article class="step"><div class="step-head"><span>04</span><span class="step-icon icon-plan">⌁</span></div><h3>Plan & review</h3><p>MoveIt plans around the scene. The trajectory is previewed in RViz and requires operator approval.</p><small>COLLISION-AWARE · APPROVED</small></article>
+        <article class="step"><div class="step-head"><span>04</span><span class="step-icon icon-plan">⌁</span></div><h3>Plan & review</h3><p>MoveIt plans around the scene. The planned trajectory is previewed in RViz before execution.</p><small>COLLISION-AWARE PLANNING</small></article>
         <div class="step-arrow">→</div>
-        <article class="step"><div class="step-head"><span>05</span><span class="step-icon icon-robot">↗</span></div><h3>Execute</h3><p>The KUKA follows the approved motion with a vacuum tool, then returns to its home pose.</p><small>PHYSICAL ROBOT</small></article>
+        <article class="step"><div class="step-head"><span>05</span><span class="step-icon icon-robot">↗</span></div><h3>Execute</h3><p>The KUKA follows the planned motion with a vacuum tool, then returns to its home pose.</p><small>PHYSICAL ROBOT</small></article>
       </div>
       <div class="stack-line"><span>ROBOT</span> KUKA KR6 R900-2 · KR C4 <i></i><span>VISION</span> Grounding DINO · YOLO-World · SAM 2.1 · Qwen3-VL <i></i><span>PLANNING</span> MoveIt · RViz</div>
     </section>
@@ -76,7 +76,7 @@
         <div class="section-heading evidence-heading"><h2>Tested in clutter.<br>Demonstrated on hardware.</h2><p>Perception and planning were benchmarked across varied target descriptions and clutter arrangements. Physical execution was demonstrated separately on the lab system.</p></div>
         <div class="results-grid">
           <article class="result-card result-feature"><div class="result-meta"><span>UI BENCHMARK</span><span>20 RECORDED RUNS</span></div><div class="big-stat">90%</div><h3>validated motion plans</h3><p>Across 20 recorded UI benchmark runs, the system produced a trajectory that passed planning validation in 90% of cases. Natural-language descriptions guided object selection in varied clutter.</p><div class="bar-chart" aria-label="90 percent of recorded UI benchmark runs produced a validated motion plan"><span class="bar-fill"></span><span class="bar-rest"></span></div><div class="result-foot">Planning results from the UI benchmark; physical motion is shown in the lab demonstrations.</div></article>
-          <article class="result-card result-physical"><div class="result-meta"><span>PHYSICAL ROBOT</span><span>LAB DEMONSTRATION</span></div><div class="physical-orbit"><div class="orbit-number">↗</div><span>OPERATOR-APPROVED<br>ROBOT MOTION</span><i class="ring ring-a"></i><i class="ring ring-b"></i></div><h3>Demonstrated on KUKA hardware</h3><p>Approved trajectories were executed by the physical robot in the lab. Recorded runs show the arm completing its motion and returning to HOME.</p></article>
+          <article class="result-card result-physical"><div class="result-meta"><span>PHYSICAL ROBOT</span><span>LAB DEMONSTRATION</span></div><div class="physical-orbit"><div class="orbit-number">↗</div><span>PHYSICAL<br>ROBOT MOTION</span><i class="ring ring-a"></i><i class="ring ring-b"></i></div><h3>Demonstrated on KUKA hardware</h3><p>Planned trajectories were executed by the physical robot in the lab. Recordings show the arm completing its motion and returning to HOME.</p></article>
         </div>
       </div>
     </section>
