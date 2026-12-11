@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "app": {
+    "host": "127.0.0.1",
+    "port": 7860,
+    "health_timeout_seconds": 45,
+    "artifact_root": "/home/lab/vlm_artifacts/ui_runs",
+    "log_root": "/home/lab/vlm_artifacts/app_logs",
+    "lock_file": "/tmp/kuka-vlm-ui.lock"
+  },
+  "runtime": {
+    "ros_setup": "/opt/ros/humble/setup.bash",
+    "workspace_setup": "/home/lab/kuka_model_ws/install/setup.bash",
+    "vlm_python": "/home/lab/kuka_vlm_env/bin/python",
+    "ui_script": "/home/lab/vlm_ui.py"
+  },
+  "security": {
+    "allowed_hosts": ["127.0.0.1", "localhost"],
+    "allow_gradio_share": false,
+    "default_mode": "physical"
+  }
+}

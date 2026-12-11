@@ -1,0 +1,10 @@
+{
+  "schema": "kuka_camera_base_correspondences_v1",
+  "camera_serial": "000000000000",
+  "points": [
+    {"set": "fit", "camera_m": [0.0, 0.0, 0.0], "base_m": [0.0, 0.0, 0.0]},
+    {"set": "fit", "camera_m": [0.0, 0.0, 0.0], "base_m": [0.0, 0.0, 0.0]},
+    {"set": "fit", "camera_m": [0.0, 0.0, 0.0], "base_m": [0.0, 0.0, 0.0]},
+    {"set": "holdout", "camera_m": [0.0, 0.0, 0.0], "base_m": [0.0, 0.0, 0.0]}
+  ]
+}

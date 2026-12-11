@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=KUKA VLM Demo
+Comment=Supervised local perception and RViz mock preview
+Exec=/home/lab/kuka_vlm_app/kuka-vlm-launch demo
+Terminal=true
+StartupNotify=true
+Categories=Development;Science;

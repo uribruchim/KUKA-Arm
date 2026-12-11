@@ -1,0 +1,127 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="vacuum_tool" params="prefix">
+
+    <!-- 9 mm mounting plate -->
+    <link name="${prefix}vacuum_mount_plate">
+      <visual>
+        <origin xyz="0 0 0.0045"/>
+        <geometry>
+          <cylinder radius="0.0425" length="0.009"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0.0045"/>
+        <geometry>
+          <cylinder radius="0.0425" length="0.009"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="${prefix}tool0-vacuum_mount_plate" type="fixed">
+      <parent link="${prefix}tool0"/>
+      <child link="${prefix}vacuum_mount_plate"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+
+    <!-- ATI Gamma IP65 placeholder envelope -->
+    <link name="${prefix}ati_gamma">
+      <visual>
+        <origin xyz="0 0 0.02615"/>
+        <geometry>
+          <cylinder radius="0.0555" length="0.0523"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0.02615"/>
+        <geometry>
+          <cylinder radius="0.0555" length="0.0523"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="${prefix}vacuum_mount_plate-ati_gamma" type="fixed">
+      <parent link="${prefix}vacuum_mount_plate"/>
+      <child link="${prefix}ati_gamma"/>
+      <origin xyz="0 0 0.009" rpy="0 0 0"/>
+    </joint>
+
+    <!-- Conservative 85 mm diameter base section -->
+    <link name="${prefix}vacuum_taper">
+      <visual>
+        <origin xyz="0 0 0.035"/>
+        <geometry>
+          <cylinder radius="0.0425" length="0.070"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0.035"/>
+        <geometry>
+          <cylinder radius="0.0425" length="0.070"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="${prefix}ati_gamma-vacuum_taper" type="fixed">
+      <parent link="${prefix}ati_gamma"/>
+      <child link="${prefix}vacuum_taper"/>
+      <origin xyz="0 0 0.0523" rpy="0 0 0"/>
+    </joint>
+
+    <!-- Ø32 x 200 mm rigid tube -->
+    <link name="${prefix}vacuum_arm">
+      <visual>
+        <origin xyz="0 0 0.100"/>
+        <geometry>
+          <cylinder radius="0.016" length="0.200"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0.100"/>
+        <geometry>
+          <cylinder radius="0.016" length="0.200"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="${prefix}vacuum_taper-vacuum_arm" type="fixed">
+      <parent link="${prefix}vacuum_taper"/>
+      <child link="${prefix}vacuum_arm"/>
+      <origin xyz="0 0 0.070" rpy="0 0 0"/>
+    </joint>
+
+    <!-- Ø20 flexible section, modeled at maximum 180 mm -->
+    <link name="${prefix}vacuum_flex">
+      <visual>
+        <origin xyz="0 0 0.090"/>
+        <geometry>
+          <cylinder radius="0.020" length="0.180"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0.090"/>
+        <geometry>
+          <cylinder radius="0.020" length="0.180"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="${prefix}vacuum_arm-vacuum_flex" type="fixed">
+      <parent link="${prefix}vacuum_arm"/>
+      <child link="${prefix}vacuum_flex"/>
+      <origin xyz="0 0 0.200" rpy="0 0 0"/>
+    </joint>
+
+    <!-- TCP at suction-cup tip -->
+    <link name="${prefix}vacuum_tcp"/>
+
+    <joint name="${prefix}vacuum_flex-vacuum_tcp" type="fixed">
+      <parent link="${prefix}vacuum_flex"/>
+      <child link="${prefix}vacuum_tcp"/>
+      <origin xyz="0 0 0.180" rpy="0 0 0"/>
+    </joint>
+
+  </xacro:macro>
+
+</robot>

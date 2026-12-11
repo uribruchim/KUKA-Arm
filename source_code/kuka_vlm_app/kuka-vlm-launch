@@ -1,0 +1,104 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+APP_DIR="/home/lab/kuka_vlm_app"
+CONFIG_PATH="${KUKA_VLM_CONFIG:-${APP_DIR}/config.json}"
+REQUESTED_MODE="${1:-}"
+
+if [[ ! -f "${CONFIG_PATH}" ]]; then
+    echo "KUKA VLM config not found: ${CONFIG_PATH}" >&2
+    exit 2
+fi
+
+# The validator emits only fixed-name shell assignments with shell-quoted values.
+CONFIG_VARS="$(${APP_DIR}/validate_config.py "${CONFIG_PATH}")"
+eval "${CONFIG_VARS}"
+
+MODE="${REQUESTED_MODE:-${DEFAULT_MODE}}"
+if [[ "${MODE}" != "demo" && "${MODE}" != "physical" ]]; then
+    echo "Usage: $0 [demo|physical]" >&2
+    exit 2
+fi
+
+set +u
+source "${ROS_SETUP}"
+source "${WORKSPACE_SETUP}"
+set -u
+
+mkdir -p "${LOG_ROOT}"
+mkdir -p "${ARTIFACT_ROOT}"
+STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
+LOG_FILE="${LOG_ROOT}/${MODE}_${STAMP}_$$.log"
+
+exec 9>"${LOCK_FILE}"
+if ! flock -n 9; then
+    echo "Another KUKA VLM application instance is already running." >&2
+    exit 3
+fi
+
+URL="http://${APP_HOST}:${APP_PORT}"
+UI_PID=""
+
+if ! "${VLM_PYTHON}" - "${APP_HOST}" "${APP_PORT}" <<'PY'
+import socket
+import sys
+with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
+    probe.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    probe.bind((sys.argv[1], int(sys.argv[2])))
+PY
+then
+    echo "KUKA VLM port ${APP_HOST}:${APP_PORT} is already in use." >&2
+    exit 3
+fi
+
+cleanup() {
+    if [[ -n "${UI_PID}" ]] && kill -0 "${UI_PID}" 2>/dev/null; then
+        kill "${UI_PID}" 2>/dev/null || true
+        wait "${UI_PID}" 2>/dev/null || true
+    fi
+}
+trap cleanup EXIT INT TERM
+
+echo "Starting KUKA VLM mode=${MODE}; log=${LOG_FILE}" | tee -a "${LOG_FILE}"
+KUKA_APP_MODE="${MODE}" "${VLM_PYTHON}" "${APP_DIR}/run_ui.py" \
+    --mode "${MODE}" --ui-script "${UI_SCRIPT}" >>"${LOG_FILE}" 2>&1 &
+UI_PID=$!
+
+READY=0
+for ((SECOND = 0; SECOND < HEALTH_TIMEOUT; SECOND++)); do
+    if ! kill -0 "${UI_PID}" 2>/dev/null; then
+        echo "KUKA VLM UI exited during startup. See ${LOG_FILE}" >&2
+        exit 4
+    fi
+    if "${VLM_PYTHON}" - "${URL}" <<'PY' >/dev/null 2>&1
+import sys
+import urllib.request
+with urllib.request.urlopen(sys.argv[1], timeout=1) as response:
+    raise SystemExit(0 if response.status < 500 else 1)
+PY
+    then
+        READY=1
+        break
+    fi
+    sleep 1
+done
+
+if [[ "${READY}" -ne 1 ]]; then
+    echo "KUKA VLM UI did not become healthy within ${HEALTH_TIMEOUT}s. See ${LOG_FILE}" >&2
+    exit 5
+fi
+
+if command -v chromium >/dev/null 2>&1; then
+    chromium --app="${URL}" --user-data-dir="${ARTIFACT_ROOT}/chromium-profile" >/dev/null 2>&1 &
+elif command -v chromium-browser >/dev/null 2>&1; then
+    chromium-browser --app="${URL}" --user-data-dir="${ARTIFACT_ROOT}/chromium-profile" >/dev/null 2>&1 &
+elif command -v google-chrome >/dev/null 2>&1; then
+    google-chrome --app="${URL}" --user-data-dir="${ARTIFACT_ROOT}/chrome-profile" >/dev/null 2>&1 &
+elif command -v xdg-open >/dev/null 2>&1; then
+    xdg-open "${URL}" >/dev/null 2>&1 || true
+else
+    echo "No supported browser launcher found. Open ${URL} manually." | tee -a "${LOG_FILE}"
+fi
+
+echo "KUKA VLM is ready at ${URL}. Press Ctrl+C to stop it." | tee -a "${LOG_FILE}"
+wait "${UI_PID}"

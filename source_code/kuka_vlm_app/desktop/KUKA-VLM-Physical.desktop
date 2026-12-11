@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=KUKA VLM Physical
+Comment=Supervised KUKA planning with explicit physical execution gates
+Exec=/home/lab/kuka_vlm_app/kuka-vlm-launch physical
+Terminal=true
+StartupNotify=true
+Categories=Development;Science;

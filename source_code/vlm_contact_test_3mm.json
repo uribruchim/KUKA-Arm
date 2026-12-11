@@ -1,0 +1,15 @@
+{
+  "schema": "kuka_vlm_contact_config_v1",
+  "contact": {
+    "standoff_m": 0.02,
+    "requested_compression_m": 0.003,
+    "preview_compression_limit_m": 0.003,
+    "verified_physical_compression_limit_m": 0.003,
+    "cartesian_step_m": 0.002,
+    "dense_joint_step_deg": 0.25,
+    "max_lateral_deviation_m": 0.0015,
+    "max_axis_error_deg": 3.0,
+    "calibration_revision": "ONE_SHOT_OPERATOR_APPROVED_3MM_TEST",
+    "physical_contact_enabled": true
+  }
+}
